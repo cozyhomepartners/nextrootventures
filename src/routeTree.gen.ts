@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FractionalVpOfSalesRouteImport } from './routes/fractional-vp-of-sales'
+import { Route as RealEstateInvestingConsultantRouteImport } from './routes/real-estate-investing-consultant'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,6 +19,17 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FractionalVpOfSalesRoute = FractionalVpOfSalesRouteImport.update({
+  id: '/fractional-vp-of-sales',
+  path: '/fractional-vp-of-sales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealEstateInvestingConsultantRoute =
+  RealEstateInvestingConsultantRouteImport.update({
+    id: '/real-estate-investing-consultant',
+    path: '/real-estate-investing-consultant',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -25,27 +38,48 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fractional-vp-of-sales': typeof FractionalVpOfSalesRoute
+  '/real-estate-investing-consultant': typeof RealEstateInvestingConsultantRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fractional-vp-of-sales': typeof FractionalVpOfSalesRoute
+  '/real-estate-investing-consultant': typeof RealEstateInvestingConsultantRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fractional-vp-of-sales': typeof FractionalVpOfSalesRoute
+  '/real-estate-investing-consultant': typeof RealEstateInvestingConsultantRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/fractional-vp-of-sales'
+    | '/real-estate-investing-consultant'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/fractional-vp-of-sales'
+    | '/real-estate-investing-consultant'
+    | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/fractional-vp-of-sales'
+    | '/real-estate-investing-consultant'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FractionalVpOfSalesRoute: typeof FractionalVpOfSalesRoute
+  RealEstateInvestingConsultantRoute: typeof RealEstateInvestingConsultantRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
@@ -56,6 +90,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fractional-vp-of-sales': {
+      id: '/fractional-vp-of-sales'
+      path: '/fractional-vp-of-sales'
+      fullPath: '/fractional-vp-of-sales'
+      preLoaderRoute: typeof FractionalVpOfSalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/real-estate-investing-consultant': {
+      id: '/real-estate-investing-consultant'
+      path: '/real-estate-investing-consultant'
+      fullPath: '/real-estate-investing-consultant'
+      preLoaderRoute: typeof RealEstateInvestingConsultantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -70,6 +118,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FractionalVpOfSalesRoute: FractionalVpOfSalesRoute,
+  RealEstateInvestingConsultantRoute: RealEstateInvestingConsultantRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport

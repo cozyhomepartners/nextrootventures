@@ -4,7 +4,8 @@ import { CALENDLY } from "./Header";
 const tracks = [
   {
     kicker: "Track 01",
-    title: "Tech go-to-market consulting",
+    title: "Fractional VP of Sales & GTM consulting",
+    href: "/fractional-vp-of-sales",
     intro: "Fractional sales leadership for seed to Series B founders who need a proven motion before hiring a full-time VP of Sales.",
     items: [
       "First revenue from zero: ICP, outbound, discovery and demo scripts",
@@ -17,6 +18,7 @@ const tracks = [
   {
     kicker: "Track 02",
     title: "Real estate investing consulting",
+    href: "/real-estate-investing-consultant",
     intro: "For first-time investors who want a candid, numbers-first walkthrough from an active operator.",
     items: [
       "Your first deal: goals, budget, realistic timeline",
@@ -36,7 +38,11 @@ export function Expertise() {
           {tracks.map((t) => (
             <div key={t.title}>
               <span className="eyebrow-muted">{t.kicker}</span>
-              <h2 className="mt-3 text-lg font-semibold leading-[1.4] tracking-normal text-ink">{t.title}</h2>
+              <h2 className="mt-3 text-lg font-semibold leading-[1.4] tracking-normal text-ink">
+                <a href={t.href} className="hover:underline">
+                  {t.title}
+                </a>
+              </h2>
               <p className="mt-3 max-w-lg text-sm text-ink-soft">{t.intro}</p>
               <ul className="mt-6 space-y-3">
                 {t.items.map((i) => (
@@ -54,6 +60,9 @@ export function Expertise() {
               >
                 <Mail className="h-4 w-4" />
                 Free consultation
+              </a>
+              <a href={t.href} className="ml-4 text-sm text-ink underline underline-offset-4">
+                Learn more →
               </a>
             </div>
           ))}

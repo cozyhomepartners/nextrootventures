@@ -5,85 +5,80 @@ import { Expertise } from "@/components/site/Expertise";
 import { Process } from "@/components/site/Process";
 import { Experience } from "@/components/site/Experience";
 import { Testimonials } from "@/components/site/Testimonials";
+import { Faq, type FaqItem } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
+import {
+  ORG_ID,
+  PERSON_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  faqPage,
+  organizationEntity,
+  pageHead,
+  personEntity,
+  websiteEntity,
+} from "@/lib/seo";
 
-const title = "Fractional Sales & Real Estate Consulting | NextRoot Ventures";
+const title = "Fractional VP of Sales & Real Estate Consulting | NextRoot";
 const description =
-  "Charles Hsieh offers fractional sales leadership and GTM consulting for startup founders, plus real estate investment consulting. Book a free consultation.";
-const url = "https://nextrootventures.com/";
+  "Charles Hsieh, ex-Google head of sales ($0 to $25M ARR), is a fractional VP of Sales and GTM consultant for seed to Series B founders, and coaches first-time real estate investors.";
+
+const faqs: FaqItem[] = [
+  {
+    q: "What is NextRoot Ventures?",
+    a: "NextRoot Ventures is Charles Hsieh's consulting practice. It offers fractional VP of Sales and go-to-market consulting for seed to Series B startups, and real estate investing coaching for first-time investors.",
+  },
+  {
+    q: "Who is Charles Hsieh?",
+    a: "Charles Hsieh is a San Francisco sales leader and Vice President of Sales at Nace AI. He was Head of Sales for Hire by Google ($0 to $25M ARR) and Google Workspace Essentials ($0 to $8M ARR), VP of Sales and Product at Blind ($0 to $6M ARR), and a three-time President's Club winner at LinkedIn.",
+  },
+  {
+    q: "What does a fractional VP of Sales do for a startup?",
+    a: "A fractional VP of Sales leads go-to-market part time: defining the ICP, building the sales playbook, setting pricing and packaging, installing pipeline and forecasting, and hiring the first sales team, before the company commits to a full-time sales executive.",
+  },
+  {
+    q: "Can you help me buy my first rental property?",
+    a: "Yes. Real estate coaching covers goals and budget, choosing a market, underwriting rent comps, cap rate and cash flow, conventional and DSCR financing, and deciding whether to self-manage or hire a property manager.",
+  },
+  {
+    q: "How do I start working with Charles?",
+    a: "Book a free 30-minute consultation through the Calendly link on this page to talk through your goals and whether an engagement is the right fit.",
+  },
+];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-    links: [{ rel: "canonical", href: url }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            { "@type": "WebSite", "@id": `${url}#website`, name: "NextRoot Ventures", url },
-            {
-              "@type": "Organization",
-              "@id": `${url}#organization`,
-              name: "NextRoot Ventures",
-              url,
-              description,
-              founder: { "@id": `${url}#charles-hsieh` },
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Consulting services",
-                itemListElement: [
-                  { "@type": "Offer", itemOffered: { "@id": `${url}#gtm-consulting` } },
-                  { "@type": "Offer", itemOffered: { "@id": `${url}#real-estate-consulting` } },
-                ],
-              },
-            },
-            {
-              "@type": "Person",
-              "@id": `${url}#charles-hsieh`,
-              name: "Charles Hsieh",
-              jobTitle: "Founder, NextRoot Ventures",
-              url,
-              sameAs: ["https://www.linkedin.com/in/chsieh", "https://charleshsieh.com/"],
-            },
-            {
-              "@type": "Service",
-              "@id": `${url}#gtm-consulting`,
-              name: "Fractional sales leadership and tech go-to-market consulting",
-              url: `${url}#services`,
-              serviceType: "Fractional sales and GTM leadership",
-              description:
-                "V1 GTM playbooks, pricing and packaging, founder-led sales handoff, and first sales hires for seed to Series B founders.",
-              provider: { "@id": `${url}#organization` },
-              areaServed: "US",
-            },
-            {
-              "@type": "Service",
-              "@id": `${url}#real-estate-consulting`,
-              name: "Real estate investment consulting",
-              url: `${url}#services`,
-              serviceType: "Real estate investing advisory",
-              description:
-                "How to get started in real estate investing: market selection, underwriting, financing, management, and portfolio P&L tracking.",
-              provider: { "@id": `${url}#organization` },
-              areaServed: "US",
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title,
+      description,
+      path: "/",
+      keywords: [
+        "fractional VP of sales",
+        "fractional sales leader",
+        "GTM consultant",
+        "startup sales consultant",
+        "real estate investing consultant",
+        "Charles Hsieh",
+        "NextRoot Ventures",
+      ],
+      jsonLd: [
+        websiteEntity,
+        organizationEntity,
+        personEntity,
+        {
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/#webpage`,
+          url: `${SITE_URL}/`,
+          name: title,
+          description,
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@id": ORG_ID },
+          mainEntity: { "@id": PERSON_ID },
+          dateModified: "2026-11-26",
+        },
+        faqPage("/", faqs),
+      ],
+    }),
   component: Index,
 });
 
@@ -97,9 +92,9 @@ function Index() {
         <Process />
         <Testimonials />
         <Experience />
+        <Faq items={faqs} />
       </main>
       <Footer />
     </div>
   );
 }
-

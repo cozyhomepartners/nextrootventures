@@ -1,5 +1,5 @@
 import blind from "@/assets/co-blind.png";
-import naceLogo from "@/assets/nace-logo.svg.asset.json";
+import vibeDecision from "@/assets/co-vibedecision.jpg";
 import switchboard from "@/assets/co-switchboard.png";
 import google from "@/assets/co-google.png";
 import hackerrank from "@/assets/co-hackerrank.png";
@@ -14,13 +14,15 @@ type Company = { name: string; logo?: string; roles: Role[] };
 
 const companies: Company[] = [
   {
-    name: "Nace AI",
-    logo: naceLogo.url,
+    name: "VibeDecision",
+    logo: vibeDecision,
     roles: [
       {
-        title: "Vice President of Sales",
-        dates: "Nov 2026 – Present",
-        points: [],
+        title: "Founder & COO",
+        dates: "Jun 2026 – Present",
+        points: [
+          "AI agentic platform for data analysts. Used by teams at Flex, Atom, Liepin, and Reknow.",
+        ],
       },
     ],
   },
@@ -154,7 +156,7 @@ export function Experience() {
               <div className="hidden md:flex md:justify-center">
                 {c.logo && (
                   <div className="flex h-12 w-12 items-center justify-center bg-paper">
-                    <img src={c.logo} alt="" className="h-10 w-10 object-contain" loading="lazy" />
+                    <img src={c.logo} alt="" className="h-10 w-10 object-contain mix-blend-multiply" loading="lazy" />
                   </div>
                 )}
               </div>
@@ -162,7 +164,7 @@ export function Experience() {
                 <div className="flex items-center gap-4 md:gap-0">
                   {c.logo && (
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-paper md:hidden">
-                      <img src={c.logo} alt="" className="h-10 w-10 object-contain" loading="lazy" />
+                      <img src={c.logo} alt="" className="h-10 w-10 object-contain mix-blend-multiply" loading="lazy" />
                     </div>
                   )}
                   <h3 className="text-ink">{c.name}</h3>

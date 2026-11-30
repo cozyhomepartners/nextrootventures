@@ -30,7 +30,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Who is Charles Hsieh?",
-    a: "Charles Hsieh is a San Francisco sales leader and Vice President of Sales at Nace AI. He was Head of Sales for Hire by Google ($0 to $25M ARR) and Google Workspace Essentials ($0 to $8M ARR), VP of Sales and Product at Blind ($0 to $6M ARR), and a three-time President's Club winner at LinkedIn.",
+    a: "Charles Hsieh is a San Francisco sales leader and the founder and COO of VibeDecision, an AI agentic platform for data analysts. He was Head of Sales for Hire by Google ($0 to $25M ARR) and Google Workspace Essentials ($0 to $8M ARR), VP of Sales and Product at Blind ($0 to $6M ARR), and a three-time President's Club winner at LinkedIn.",
   },
   {
     q: "What does a fractional VP of Sales do for a startup?",

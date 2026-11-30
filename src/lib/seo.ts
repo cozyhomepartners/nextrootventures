@@ -92,7 +92,7 @@ export const personEntity = {
     "Sales leader who took products from $0 to $25M ARR at Google and $0 to $6M ARR at Blind, now advising startup founders on go-to-market and coaching new real estate investors.",
   url: `${SITE_URL}/`,
   image: OG_IMAGE,
-  worksFor: [{ "@id": ORG_ID }, { "@type": "Organization", name: "Nace AI" }],
+  worksFor: [{ "@id": ORG_ID }, { "@type": "Organization", name: "VibeDecision" }],
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University of Illinois Urbana-Champaign" },
     { "@type": "CollegeOrUniversity", name: "Tsinghua University" },

@@ -151,7 +151,7 @@ function Page() {
         },
         {
           heading: "Why Charles",
-          body: "Charles started as an engineer, then spent nearly two decades in enterprise sales and sales leadership. He was the first sales rep on Hire by Google and became its global head of sales, led 50-person global teams, and is now Vice President of Sales at Nace AI. Founders at GrowingIO, Byteboard, and Zabal Media credit him with the playbooks and hires that scaled their revenue.",
+          body: "Charles started as an engineer, then spent nearly two decades in enterprise sales and sales leadership. He was the first sales rep on Hire by Google and became its global head of sales, led 50-person global teams, and is now founder and COO of VibeDecision, an AI agentic platform for data analysts. Founders at GrowingIO, Byteboard, and Zabal Media credit him with the playbooks and hires that scaled their revenue.",
         },
       ]}
       faqs={faqs}

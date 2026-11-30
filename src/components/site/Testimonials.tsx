@@ -5,6 +5,7 @@ import zabal from "@/assets/zabal-mono.png.asset.json";
 import pebblous from "@/assets/pebblous-new.png.asset.json";
 import welcome from "@/assets/welcome-new.png.asset.json";
 import pathrise from "@/assets/pathrise.svg";
+import naceLogo from "@/assets/nace-logo.svg.asset.json";
 
 const logos = [
   { src: logo4.url, alt: "GrowingIO" },
@@ -14,6 +15,7 @@ const logos = [
   { src: pathrise, alt: "Pathrise" },
   { src: welcome.url, alt: "Welcome", plain: true },
   { src: pebblous.url, alt: "Pebblous.ai", plain: true },
+  { src: naceLogo.url, alt: "Nace AI" },
 ];
 
 const quotes = [
@@ -42,26 +44,24 @@ export function Testimonials() {
     <section id="testimonials" className="border-b border-rule">
       <div className="mx-auto max-w-6xl px-6 py-10 md:px-10">
         <h2 className="eyebrow-muted">Companies I have worked with</h2>
-        <div className="mt-8 flex items-center gap-8 overflow-x-auto pb-2 scrollbar-hide">
-          {logos.map((l) =>
-            l.plain ? (
-              <img
-                key={l.alt}
-                src={l.src}
-                alt={l.alt}
-                loading="lazy"
-                className={`${l.size ?? "h-8"} w-auto shrink-0 mix-blend-multiply grayscale contrast-[2.2] opacity-80`}
-              />
-            ) : (
-              <img
-                key={l.alt}
-                src={l.src}
-                alt={l.alt}
-                loading="lazy"
-                className="h-8 w-auto shrink-0 opacity-70 brightness-0 saturate-0"
-              />
-            ),
-          )}
+        <div className="logo-marquee group relative mt-8 overflow-hidden">
+          <div className="logo-marquee-track flex w-max items-center group-hover:[animation-play-state:paused]">
+            {[0, 1].map((copy) =>
+              logos.map((l) => (
+                <img
+                  key={`${copy}-${l.alt}`}
+                  src={l.src}
+                  alt={copy === 0 ? l.alt : ""}
+                  aria-hidden={copy === 1 ? true : undefined}
+                  className={
+                    l.plain
+                      ? `${l.size ?? "h-8"} mr-12 w-auto shrink-0 mix-blend-multiply grayscale contrast-[2.2] opacity-80`
+                      : "mr-12 h-8 w-auto shrink-0 opacity-70 brightness-0 saturate-0"
+                  }
+                />
+              )),
+            )}
+          </div>
         </div>
         <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
           {quotes.map((q) => (

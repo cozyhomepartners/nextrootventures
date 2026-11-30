@@ -2,12 +2,12 @@ const steps = [
   {
     n: "01",
     title: "Diagnostic",
-    body: "Working sessions inside the real numbers, ending in a written assessment and a prioritized plan.",
+    body: "Working sessions on your real numbers, ending in a written assessment and a prioritized plan.",
   },
   {
     n: "02",
     title: "Build",
-    body: "We install the plan. For GTM that means motion, pricing, and metrics. For real estate that means market, criteria, and an underwriting model.",
+    body: "We put the plan in place. For GTM: motion, pricing, metrics. For real estate: market, buy criteria, underwriting model.",
   },
   {
     n: "03",

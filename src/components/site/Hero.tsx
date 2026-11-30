@@ -10,9 +10,8 @@ export function Hero() {
           <p className="eyebrow-muted">Fractional VP of Sales · Real estate investing consultant</p>
           <h1 className="mt-4 max-w-[34rem] text-ink">Build revenue. Build roots.</h1>
           <p className="mt-5 max-w-2xl text-lg font-medium text-ink-soft">
-            Charles Hsieh's practice: fractional sales and go-to-market leadership for seed to Series B
-            founders, from the ex-Google head of sales who scaled products from $0 to $25M ARR, and
-            hands-on coaching for new real estate investors.
+            I'm Charles Hsieh, ex-Google head of sales ($0 to $25M ARR). I lead sales and GTM part time
+            for seed to Series B founders, and coach new real estate investors through their first deals.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a

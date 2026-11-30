@@ -18,7 +18,7 @@ const companies: Company[] = [
     logo: vibeDecision,
     roles: [
       {
-        title: "Founder & COO",
+        title: "Co-founder & COO",
         dates: "Jun 2026 – Present",
         points: [
           "AI agentic platform for data analysts. Used by teams at Flex, Atom, Liepin, and Reknow.",
@@ -34,8 +34,8 @@ const companies: Company[] = [
         title: "Vice President of Sales and Product, North America",
         dates: "Feb 2023 – May 2026",
         points: [
-          "Designed, built, and sold new SaaS and Ads products for the US market; scaled $0 to $6M ARR in two years, landing 50 large logos including Rivian, Amazon, Chewy, and Salesforce.",
-          "Led a 15-person GTM team plus four dotted-line software engineers.",
+          "Designed, built, and sold new SaaS and Ads products for the US market. Grew $0 to $6M ARR in two years with 50 large logos, including Rivian, Amazon, Chewy, and Salesforce.",
+          "Led a 15-person GTM team plus four dotted-line engineers.",
         ],
       },
     ],
@@ -61,7 +61,7 @@ const companies: Company[] = [
         title: "Head of Sales, Google Workspace Essentials",
         dates: "Sep 2019 – Sep 2021",
         points: [
-          "Grew an incubation SaaS product from $0 to $8M ARR in two years and closed 50+ enterprise logos before it was absorbed by Google Cloud Sales.",
+          "Grew an incubation SaaS product from $0 to $8M ARR in two years and closed 50+ enterprise logos before Google Cloud Sales absorbed it.",
           "Led an 8-person sales team (AEs, SDRs, ops), reporting to the VP of Product.",
         ],
       },
@@ -69,8 +69,8 @@ const companies: Company[] = [
         title: "Head of Sales, Hire by Google",
         dates: "Sep 2016 – Aug 2019",
         points: [
-          "Took a new product from $0 to $25M ARR and 3,000+ customers across idea, beta, and public launch in three years.",
-          "Led a 50-person global team; promoted twice in three years from first sales rep to global head of sales.",
+          "Took a new product from $0 to $25M ARR and 3,000+ customers in three years, from idea through beta to public launch.",
+          "Led a 50-person global team. Promoted twice in three years, from first sales rep to global head of sales.",
         ],
       },
     ],
@@ -83,7 +83,7 @@ const companies: Company[] = [
         title: "Director, Solutions Engineering",
         dates: "Oct 2013 – Jul 2016",
         points: [
-          "Generated and supported $5.8M (2014), $10M (2015), and $7M (2016 H1) in sales, leading 14 solutions engineers across the US and India.",
+          "Led 14 solutions engineers across the US and India, supporting $5.8M (2014), $10M (2015), and $7M (2016 H1) in sales.",
         ],
       },
     ],
@@ -97,7 +97,7 @@ const companies: Company[] = [
         dates: "Feb 2010 – Sep 2013",
         points: [
           "President's Club 2010, 2011, 2012 at 179%, 140%, and 159% of quota.",
-          "Global Sales Rep of the Year 2010 and 2011; first global Account Manager hire, promoted three times in three years.",
+          "Global Sales Rep of the Year 2010 and 2011. First global Account Manager hire, promoted three times in three years.",
         ],
       },
     ],

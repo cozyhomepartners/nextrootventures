@@ -15,7 +15,7 @@ const logos = [
   { src: pathrise, alt: "Pathrise" },
   { src: welcome.url, alt: "Welcome", plain: true },
   { src: pebblous.url, alt: "Pebblous.ai", plain: true },
-  { src: naceLogo.url, alt: "Nace AI" },
+  { src: naceLogo.url, alt: "Nace AI", mono: true },
 ];
 
 const quotes = [
@@ -45,7 +45,7 @@ export function Testimonials() {
       <div className="mx-auto max-w-6xl px-6 py-10 md:px-10">
         <h2 className="eyebrow-muted">Companies I have worked with</h2>
         <div className="logo-marquee group relative mt-8 overflow-hidden">
-          <div className="logo-marquee-track flex w-max items-center group-hover:[animation-play-state:paused]">
+          <div className="logo-marquee-track flex w-max items-center bg-background group-hover:[animation-play-state:paused]">
             {[0, 1].map((copy) =>
               logos.map((l) => (
                 <img
@@ -54,7 +54,9 @@ export function Testimonials() {
                   alt={copy === 0 ? l.alt : ""}
                   aria-hidden={copy === 1 ? true : undefined}
                   className={
-                    l.plain
+                    l.mono
+                      ? "mr-12 h-12 w-auto shrink-0 grayscale opacity-80"
+                      : l.plain
                       ? `${l.size ?? "h-8"} mr-12 w-auto shrink-0 mix-blend-multiply grayscale contrast-[2.2] opacity-80`
                       : "mr-12 h-8 w-auto shrink-0 opacity-70 brightness-0 saturate-0"
                   }
